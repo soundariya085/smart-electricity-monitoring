@@ -1,10 +1,12 @@
+
 import smtplib
+import os
 from email.message import EmailMessage
 
 def send_email(receiver, subject, message):
 
-    sender = "soundariyacs123@gmail.com"
-    app_password = "mzdr pmjl xzeu pumq"
+    sender = os.getenv("")
+    app_password = os.getenv("")
 
     email = EmailMessage()
     email["From"] = sender
@@ -18,3 +20,5 @@ def send_email(receiver, subject, message):
         smtp.send_message(email)
 
     return True
+
+    
