@@ -5,8 +5,8 @@ from email.message import EmailMessage
 
 def send_email(receiver, subject, message):
 
-    sender = os.getenv("")
-    app_password = os.getenv("")
+    sender = os.getenv("GMAIL_EMAIL")
+    app_password = os.getenv("GMAIL_APP_PASSWORD")
 
     email = EmailMessage()
     email["From"] = sender
