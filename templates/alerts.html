@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts | Smart Energy</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body {
+            display: block;
+            min-height: 100vh;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .alerts-container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .alerts-card {
+            width: 100%;
+            max-width: none;
+            box-sizing: border-box;
+            padding: 35px;
+        }
+
+        .alerts-card h1,
+        .alerts-card h2,
+        .alerts-card p {
+            text-align: center;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+
+        .table-container table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        .table-container th,
+        .table-container td {
+            padding: 15px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .table-container th {
+            white-space: nowrap;
+        }
+
+        .table-container td {
+            overflow-wrap: break-word;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 22px;
+            background: #176B4D;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: #12543c;
+        }
+
+        @media (max-width: 600px) {
+            .alerts-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="alerts-container">
+        <div class="alerts-card">   
+            <h2>Electricity Alerts</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Alert ID</th>
+                            <th>Alert Type</th>
+                            <th>Message</th>
+                            <th>Date</th>
+                            <th>Email Status</th>
+                            
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for alert in alerts %}
+                        <tr>
+                            <td>{{ alert.alert_id }}</td>
+                            <td>{{ alert.alert_type }}</td>
+                            <td>{{ alert.message }}</td>
+                            <td>{{ alert.alert_date }}</td>
+                            <td>{{ alert.email_status }}</td>
+                            
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                No alerts available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <a href="/?user_id={{ user_id }}" class="back-link">
+                Back to Dashboard
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>

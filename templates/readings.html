@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading History | Smart Energy</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+        }
+
+        .readings-page {
+            width: 100%;
+        }
+
+        .readings-page .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .readings-page table {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="readings-page">
+
+        <h2>Electricity Reading History</h2>
+        <p>View your recorded electricity meter readings.</p>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reading ID</th>
+                        <th>Meter Number</th>
+                        <th>Location</th>
+                        <th>Reading Value (Units)</th>
+                        <th>Reading Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for reading in readings %}
+                    <tr>
+                        <td>{{ reading.reading_id }}</td>
+                        <td>{{ reading.meter_no }}</td>
+                        <td>{{ reading.location }}</td>
+                        <td>{{ reading.reading_value }}</td>
+                        <td>{{ reading.reading_date }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            No reading records available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <br>
+
+        <a href="/?user_id={{ user_id }}" class="back-link">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

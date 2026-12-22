@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Electricity Meter</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f2e9;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .edit-card {
+            width: 100%;
+            max-width: 460px;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        h1 {
+            text-align: center;
+            color: #176B4D;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #777;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #176B4D;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 28px;
+            background: #176B4D;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0E4934;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #176B4D;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .edit-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="edit-card">
+
+        <h1>⚡ Smart Energy</h1>
+
+        <h2>Edit Electricity Meter</h2>
+
+        <p class="description">
+            Update your electricity meter details
+        </p>
+
+        <form action="/edit-meter-page" method="post">
+
+            <input type="hidden" name="meter_id"
+                   value="{{ meter.meter_id }}">
+
+            <input type="hidden" name="user_id"
+                   value="{{ user_id }}">
+
+            <label>Meter Number</label>
+
+            <input type="text" name="meter_no"
+                   value="{{ meter.meter_no }}" required>
+
+            <label>Location</label>
+
+            <input type="text" name="location"
+                   value="{{ meter.location }}" required>
+
+            <button type="submit">Update Meter</button>
+
+        </form>
+
+        <a class="back-link"
+           href="/manage-meters?user_id={{ user_id }}">
+            ← Back to Manage Meters
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard | Smart Energy</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="sidebar">
+        <h2>⚡ Smart Energy</h2>
+        <p class="sidebar-subtitle">Monitoring System</p>
+
+        <a class="active" href="/?user_id={{ user_id }}">⌂ Dashboard</a>
+        <a href="/meters-page?user_id={{ user_id }}">▣ Meters</a>
+        <a href="/readings-page?user_id={{ user_id }}">▤ Readings</a>
+        <a href="/bill-history-page?user_id={{ user_id }}">▥ Bill History</a>
+        <a href="/alerts-page?user_id={{ user_id }}">♢ Alerts</a>
+        <a href="/bill-estimate-page?user_id={{ user_id }}">₹ Estimate Bill</a>
+        <a href="/manage-meters?user_id={{ user_id }}">⚙ Manage Meters</a>
+        <a href="/settings-page?user_id={{ user_id }}">⚙ Consumption Settings</a>
+
+        <a class="logout" href="/login">↪ Logout</a>
+    </div>
+
+    <div class="main">
+
+        <div class="dashboard-header">
+            <div>
+                <p class="welcome-text">OVERVIEW</p>
+                <h1>Dashboard</h1>
+                <h3>Welcome back, {{ name }}!</h3>
+            </div>
+
+            <div class="date-label">Smart Electricity Monitoring</div>
+        </div>
+
+        <div class="summary-cards">
+
+            <div class="card summary-card">
+                <div class="card-icon">⚡</div>
+                <h3>Total Meters</h3>
+                <h1>{{ total_meters }}</h1>
+                <p>Registered meters</p>
+            </div>
+
+            <div class="card summary-card">
+                <div class="card-icon">📊</div>
+                <h3>Latest Meter Reading</h3>
+
+                {% if latest_reading %}
+                    <h1>{{ latest_reading.reading_value }}</h1>
+                    <p>{{ latest_reading.meter_no }} · {{ latest_reading.reading_date }}</p>
+                {% else %}
+                    <h1>--</h1>
+                    <p>No readings available</p>
+                {% endif %}
+            </div>
+
+            <div class="card summary-card">
+                <div class="card-icon">☀️</div>
+                <h3>Daily Consumption</h3>
+                <h1>{{ daily_consumption }}</h1>
+                <p>Units consumed</p>
+            </div>
+
+            <div class="card summary-card">
+                <div class="card-icon">📅</div>
+                <h3>Monthly Consumption</h3>
+                <h1>{{ monthly_consumption }}</h1>
+                <p>Units consumed</p>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Alerts</h2>
+                    <p>Latest electricity consumption notifications</p>
+                </div>
+            </div>
+
+            {% if recent_alerts %}
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Alert Type</th>
+                        <th>Message</th>
+                        <th>Alert Date</th>
+                        <th>Email Status</th>
+                    </tr>
+
+                    {% for alert in recent_alerts %}
+                    <tr>
+                        <td>{{ alert.alert_type }}</td>
+                        <td>{{ alert.message }}</td>
+                        <td>{{ alert.alert_date }}</td>
+                        <td>
+                            <span class="status">{{ alert.email_status }}</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% else %}
+                <div class="empty-state">No alerts available.</div>
+            {% endif %}
+        </div>
+
+        <div class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Your Electricity Meters</h2>
+                    <p>Manage your registered electricity meters</p>
+                </div>
+            </div>
+
+            <div class="action-links">
+                <a href="/add-meter?user_id={{ user_id }}">+ Add New Meter</a>
+                <a href="/add-reading?user_id={{ user_id }}">+ Add Reading</a>
+                <a href="/reading-history?user_id={{ user_id }}">View Reading History</a>
+            </div>
+
+            {% if meters %}
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <th>Meter ID</th>
+                        <th>Meter Number</th>
+                        <th>Location</th>
+                    </tr>
+
+                    {% for meter in meters %}
+                    <tr>
+                        <td>{{ meter.meter_id }}</td>
+                        <td>{{ meter.meter_no }}</td>
+                        <td>{{ meter.location }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+            {% else %}
+                <div class="empty-state">
+                    No meters registered yet. Please add your electricity meter.
+                </div>
+            {% endif %}
+        </div>
+
+        <footer class="dashboard-footer">
+            Smart Electricity Monitoring System
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumption Settings | Smart Energy</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+        }
+
+        .settings-page {
+            max-width: 550px;
+            margin: 40px auto;
+        }
+
+        .settings-page h1,
+        .settings-page p {
+            text-align: center;
+        }
+
+        .settings-form {
+            margin-top: 25px;
+        }
+
+        .settings-form label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        .settings-form input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .settings-form button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            cursor: pointer;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="settings-page">
+        <h2>Consumption Settings</h2>
+
+        <p>Set your daily and monthly electricity consumption limits.</p>
+
+        <form action="/save-settings-page" method="post"
+              class="settings-form">
+
+            <input type="hidden" name="user_id"
+                   value="{{ user_id }}">
+
+            <label for="daily_limit">
+                Daily Consumption Limit (Units)
+            </label>
+
+            <input type="number"
+                   id="daily_limit"
+                   name="daily_limit"
+                   min="0.01"
+                   step="0.01"
+                   value="{{ settings.daily_limit if settings else '' }}"
+                   placeholder="Enter daily limit"
+                   required>
+
+            <label for="monthly_limit">
+                Monthly Consumption Limit (Units)
+            </label>
+
+            <input type="number"
+                   id="monthly_limit"
+                   name="monthly_limit"
+                   min="0.01"
+                   step="0.01"
+                   value="{{ settings.monthly_limit if settings else '' }}"
+                   placeholder="Enter monthly limit"
+                   required>
+
+            <button type="submit" class="btn">
+                Save Settings
+            </button>
+            {% if success == 1 %}
+            <p style="color: green; font-weight: bold;">
+                Settings Saved Successfully!
+            </p>
+            {% endif %}
+
+        </form>
+
+        <a href="/?user_id={{ user_id }}" class="back-link">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

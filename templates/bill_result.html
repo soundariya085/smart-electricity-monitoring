@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bill Estimate Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f7;
+            padding: 40px;
+        }
+
+        .container {
+            width: 450px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #173d35;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .amount {
+            color: #173d35;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #173d35;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>{{ message }}</h2>
+
+    {% if bill %}
+
+    <table>
+        <tr>
+            <td>Meter Number</td>
+            <td>{{ bill.meter_no }}</td>
+        </tr>
+
+        <tr>
+            <td>Billing Start</td>
+            <td>{{ bill.billing_start }}</td>
+        </tr>
+
+        <tr>
+            <td>Billing End</td>
+            <td>{{ bill.billing_end }}</td>
+        </tr>
+
+        <tr>
+            <td>Opening Reading</td>
+            <td>{{ bill.opening_reading }}</td>
+        </tr>
+
+        <tr>
+            <td>Closing Reading</td>
+            <td>{{ bill.closing_reading }}</td>
+        </tr>
+
+        <tr>
+            <td>Total Units</td>
+            <td>{{ bill.total_units }}</td>
+        </tr>
+
+        <tr>
+            <td>Estimated Amount</td>
+            <td class="amount">₹{{ bill.estimated_bill }}</td>
+        </tr>
+    </table>
+
+    {% else %}
+
+    <p>{{ details }}</p>
+
+    {% endif %}
+
+    <a class="back-link" href="/?user_id={{ user_id }}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

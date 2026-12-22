@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electricity Bill History</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f7;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #173d35;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #173d35;
+            color: white;
+        }
+
+        a {
+            color: #173d35;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Electricity Bill History</h1>
+
+    {% if bills %}
+
+    <table>
+        <tr>
+            <th>Meter Number</th>
+            <th>Billing Start</th>
+            <th>Billing End</th>
+            <th>Total Units</th>
+            <th>Estimated Bill (₹)</th>
+        </tr>
+
+        {% for bill in bills %}
+        <tr>
+            <td>{{ bill.meter_no }}</td>
+            <td>{{ bill.billing_start }}</td>
+            <td>{{ bill.billing_end }}</td>
+            <td>{{ bill.total_units }}</td>
+            <td>{{ bill.estimated_bill }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+
+    <p>No bill history available.</p>
+
+    {% endif %}
+
+    <br>
+    <a class="back-link" href="/?user_id={{ user_id }}">Back to Dashboard</a>
+
+</body>
+</html>

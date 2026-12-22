@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Meters | Smart Energy</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+        }
+
+        .meters-page {
+            width: 100%;
+        }
+
+        .meters-page .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .meters-page table {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="meters-page">
+
+    <h2>My Electricity Meters</h2>
+    <p>View all your registered electricity meters.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Meter ID</th>
+                    <th>Meter Number</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for meter in meters %}
+                <tr>
+                    <td>{{ meter.meter_id }}</td>
+                    <td>{{ meter.meter_no }}</td>
+                    <td>{{ meter.location }}</td>
+                    <td><span class="status">{{ meter.status }}</span></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="empty-state">
+                        No active meters found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <br>
+    <a class="back-link" href="/?user_id={{ user_id }}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

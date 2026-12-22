@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Monitoring - Login
+
+    </title>
+    <link rel="stylesheet" href="/static/style.css"> \</head>
+<body>
+<div class="container">
+    <div class="card">
+
+        <h1>⚡ Smart Energy</h1>
+        <h2>Welcome Back!</h2>
+
+        <p>Login to your Electricity Monitoring System</p>
+
+        <form action="/login" method="post">
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p>Don't have an account?
+            <a href="/register">Register here</a>
+        </p>
+
+    </div>
+</div>
+</body>
+</html>

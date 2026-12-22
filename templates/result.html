@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reading Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f5f7;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .result {
+            background-color: white;
+            width: 450px;
+            padding: 35px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #173d35;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        a {
+            display: inline-block;
+            background-color: #173d35;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background-color: #32685b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="result">
+
+        <h2>{{ message }}</h2>
+
+        <p>{{ details }}</p>
+
+        <a href="/?user_id={{ user_id }}">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

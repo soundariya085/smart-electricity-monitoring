@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Estimate Electricity Bill</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f5f7;
+            padding: 40px;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #173d35;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: #173d35;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #173d35;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Estimate Electricity Bill</h2>
+
+    <form action="/bill-estimate-page" method="post">
+
+        <input type="hidden" name="user_id" value="{{ user_id }}">
+
+        <label>Select Meter</label>
+        <select name="meter_id" required>
+            <option value="">Select Meter</option>
+
+            {% for meter in meters %}
+            <option value="{{ meter.meter_id }}">
+                {{ meter.meter_no }} - {{ meter.location }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Billing Start Date</label>
+        <input type="date" name="start_date" required>
+
+        <label>Billing End Date</label>
+        <input type="date" name="end_date" required>
+
+        <button type="submit">Calculate Bill</button>
+
+    </form>
+
+    <a class="back-link" href="/?user_id={{ user_id }}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
+

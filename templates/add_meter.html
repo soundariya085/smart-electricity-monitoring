@@ -1,0 +1,148 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Electricity Meter</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f2e9;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 460px;
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #176B4D;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #28483b;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            color: #28483b;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+            margin-bottom: 22px;
+            background: #fff;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #176B4D;
+            box-shadow: 0 0 4px rgba(23, 107, 77, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #176B4D;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0E4934;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 22px;
+        }
+
+        .back-link a {
+            color: #176B4D;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Add Electricity Meter</h2>
+
+        <form action="/add-meter" method="post">
+
+            <input type="hidden" name="user_id" value="{{ user_id }}">
+
+            <label>Meter Number</label>
+            <input type="text" name="meter_no"
+                   placeholder="Enter your meter number" required>
+
+            <label>Meter Location</label>
+            <select name="location" required>
+                <option value="">Select Location</option>
+                <option value="Home">Home</option>
+                <option value="Office">Office</option>
+                <option value="Shop">Shop</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit">Add Meter</button>
+
+        </form>
+
+        <div class="back-link">
+            <a href="/?user_id={{ user_id }}">← Back to Dashboard</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
