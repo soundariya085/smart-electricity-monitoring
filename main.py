@@ -3,6 +3,7 @@ from pydantic import BaseModel,Field
 from fastapi.responses import FileResponse,RedirectResponse
 from fastapi.templating import Jinja2Templates
 import pymysql
+import os
 from datetime import date
 from email_service import send_email
 from fastapi.staticfiles import StaticFiles
@@ -10,9 +11,16 @@ from fastapi.staticfiles import StaticFiles
 app=FastAPI()
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates=Jinja2Templates(directory="templates")
-
 def getConnection():
-    return pymysql.connect(host="localhost",user="root",password="soundh",database="electricity",cursorclass=pymysql.cursors.DictCursor)
+    return pymysql.connect(
+        host=os.getenv("DB_HOST", "localhost"),
+        user=os.getenv("DB_USER", "root"),
+        password=os.getenv("DB_PASSWORD", "YOUR_LOCAL_MYSQL_PASSWORD"),
+        database=os.getenv("DB_NAME", "electricity"),
+        port=int(os.getenv("DB_PORT", 3306)),
+        cursorclass=pymysql.cursors.DictCursor
+    )
+
 
 class User(BaseModel):
     name: str = Field(min_length=3, max_length=50)
